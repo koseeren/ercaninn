@@ -46,13 +46,6 @@ const ROOT_RECIPES = {
   M4: "O üniteden kronometreli 20 soruluk hız taraması yap."
 };
 
-const TEACHER_MAP = {
-  "AYT Matematik": "Eyüp B. / Mert Hoca",
-  "AYT Fizik": "Özcan Aykın / VIP Fizik",
-  "AYT Kimya": "Görkem Şahin / Ferrum",
-  "AYT Biyoloji": "Dr. Biyoloji / Senin Biyolojin"
-};
-
 let state = loadState();
 let dashSayisalOnly = false;
 const filters = { search: "", exam: "ALL", grade: "ALL", subject: "ALL", status: "ALL", sayisalOnly: false };
@@ -539,26 +532,6 @@ function renderAll() {
     });
     div.querySelector("button").addEventListener("click", () => { state.plan = state.plan.filter(x => x.id !== p.id); saveState(); });
     planList.appendChild(div);
-  });
-
-  // YouTube Kütüphanesi (11. Sınıf Sayısal zayıf konulara göre)
-  const ytList = document.getElementById("youtubeList");
-  ytList.innerHTML = "";
-  const weak11 = ayt11Say.filter(t => getTopicStatus(getSteps(t.id)).pct < 75).slice(0, 5);
-  (weak11.length ? weak11 : ayt11Say.slice(0, 4)).forEach(t => {
-    const teacher = TEACHER_MAP[t.subject] || "ÖSYM Maarif";
-    const query = encodeURIComponent(`${teacher.split("/")[0].trim()} ${t.name} AYT`);
-    const url = `https://www.youtube.com/results?search_query=${query}`;
-    const div = document.createElement("div");
-    div.className = "yt-item";
-    div.innerHTML = `
-      <div>
-        <strong>${t.subject} – ${t.name}</strong>
-        <div class="muted">Önerilen: ${teacher} • Not: Video sonrası 20 beceri temelli soru</div>
-      </div>
-      <a href="${url}" target="_blank" rel="noopener noreferrer">YouTube'da Aç →</a>
-    `;
-    ytList.appendChild(div);
   });
 
   // Deneme Tablosu

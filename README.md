@@ -6,7 +6,7 @@
 - **Koç / Öğrenci Modu:** Üst panelden tek tıkla rol geçişi.
 - **Çift Motorlu 11. Sınıf Dengesi:** %70 AYT & OBP + %30 günlük TYT (20 Paragraf + 15 Mat/Geo) takibi.
 - **Konu Hakimiyet & Trafik Işığı Radarı:** 4 aşamalı kontrol kutusu ile otomatik 🔴🟡🟢🔵 sınıflandırması.
-- **Haftalık Enerji Planı & YouTube Kütüphanesi:** ⚡🔋🪫 odak blokları ve zayıf konulara göre otomatik YouTube arama bağlantıları.
+- **Haftalık Enerji Planı & 7 Aylık Program:** ⚡🔋🪫 odak blokları ve 28 haftalık (168 günlük) tam çalışma takibi.
 - **Entegre Pomodoro Koçu:** 50/10, 25/5 ve 40/10 protokolleri + mola hijyeni.
 - **Deneme & `[M1]`–`[M4]` Kök Neden Matrisi:** Net kaydı ve otomatik reçete önerisi.
 - **3–7–21 Hata Kumbarası & Yazılı Takvimi:** 4 gün kala otomatik Yazılı & OBP Koruma Modu uyarısı.
