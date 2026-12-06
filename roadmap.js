@@ -1,9 +1,45 @@
 // ==================== 7 AYLIK (28 HAFTA) YURT ÇALIŞMA PROGRAMI MODÜLÜ ====================
 (function () {
   const roadmapFilter = { month: "ALL", onlyPending: false };
+  const DAY_FULL = { Pzt: "Pazartesi", Sal: "Salı", Çar: "Çarşamba", Per: "Perşembe", Cum: "Cuma", Cmt: "Cumartesi" };
 
   function ensureRoadmapState() {
     if (!state.roadmapProgress) state.roadmapProgress = {};
+  }
+
+  function syncAllWeeksToPlan(replaceAll) {
+    if (!window.ROADMAP_28W) return;
+    ensureRoadmapState();
+    const customOnly = replaceAll ? (state.plan || []).filter(p => !p.roadmapId && p.id > 10) : (state.plan || []);
+    const existingIds = new Set(customOnly.map(p => p.roadmapId).filter(Boolean));
+    const seeded = [];
+
+    window.ROADMAP_28W.forEach(w => {
+      w.days.forEach((d, idx) => {
+        if (!replaceAll && existingIds.has(d.id)) return;
+        seeded.push({
+          id: `rm-${w.week}-${idx}-${d.id}`,
+          roadmapId: d.id,
+          week: w.week,
+          day: DAY_FULL[d.day] || d.day,
+          energy: d.day === "Cmt" ? "high" : "mid",
+          task: `[H${w.week}] ${d.ayt} | ${d.tyt} (${d.quota})`,
+          done: !!state.roadmapProgress[d.id]
+        });
+      });
+    });
+
+    state.plan = [...seeded, ...customOnly];
+    state.roadmapSeeded = true;
+    saveState();
+  }
+
+  function autoSeedOnce() {
+    if (!window.ROADMAP_28W) return;
+    ensureRoadmapState();
+    if (!state.roadmapSeeded) {
+      syncAllWeeksToPlan(true);
+    }
   }
 
   function renderRoadmap() {
@@ -30,9 +66,12 @@
         <div class="card-header">
           <div>
             <h2>7 Aylık Yurt Çalışma Programı (7 Aralık 2026 – Haziran 2027 • 28 Hafta)</h2>
-            <p class="muted">Günlük ortalama 2–2,5 saat • Cumartesi Deneme Günü • Her gün 11. Sınıf + TYT Mat/Fen + 20 Paragraf</p>
+            <p class="muted">Günlük ortalama 2–2,5 saat • Cumartesi Deneme Günü • Tüm 168 günlük görev Haftalık Plana senkronludur</p>
           </div>
-          <span class="badge badge-ayt">${doneDays} / ${allDays.length} Gün (%${totalPct})</span>
+          <div class="inline-form">
+            <button type="button" id="syncAllRoadmapBtn" class="btn btn-secondary btn-sm">Tüm 28 Haftayı (168 Gün) Plana Yeniden Aktar</button>
+            <span class="badge badge-ayt">${doneDays} / ${allDays.length} Gün (%${totalPct})</span>
+          </div>
         </div>
 
         <div class="progress-track" style="margin-bottom:0.9rem;">
@@ -65,7 +104,7 @@
                     <span class="unit-title">${w.title}</span>
                   </div>
                   <div class="unit-stats">
-                    <button type="button" class="btn btn-sm push-week-btn" data-week="${w.week}" title="Bu haftanın 6 gününü yukarıdaki Haftalık Plana aktar">Haftalık Plana Aktar</button>
+                    <button type="button" class="btn btn-sm select-week-plan-btn" data-week="${w.week}">Planda Göster</button>
                     <span>${wDone}/${w.days.length} gün</span>
                     <strong>%${wPct}</strong>
                   </div>
@@ -96,6 +135,12 @@
       </article>
     `;
 
+    container.querySelector("#syncAllRoadmapBtn").addEventListener("click", () => {
+      syncAllWeeksToPlan(true);
+      renderRoadmap();
+      alert("28 haftalık (168 günlük) tüm plan eksiksiz olarak Haftalık Plana aktarıldı!");
+    });
+
     container.querySelector("#roadmapMonthFilter").addEventListener("change", e => {
       roadmapFilter.month = e.target.value;
       renderRoadmap();
@@ -108,41 +153,36 @@
 
     container.querySelectorAll(".roadmap-week-header").forEach(hdr => {
       hdr.addEventListener("click", e => {
-        if (e.target.closest(".push-week-btn")) return;
+        if (e.target.closest(".select-week-plan-btn")) return;
         hdr.closest(".unit-card").classList.toggle("collapsed");
       });
     });
 
     container.querySelectorAll(".roadmap-day-cb").forEach(cb => {
       cb.addEventListener("change", () => {
-        state.roadmapProgress[cb.dataset.id] = cb.checked;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const id = cb.dataset.id;
+        state.roadmapProgress[id] = cb.checked;
+        const planItem = (state.plan || []).find(p => p.roadmapId === id);
+        if (planItem) planItem.done = cb.checked;
+        saveState();
         renderRoadmap();
       });
     });
 
-    container.querySelectorAll(".push-week-btn").forEach(btn => {
+    container.querySelectorAll(".select-week-plan-btn").forEach(btn => {
       btn.addEventListener("click", e => {
         e.stopPropagation();
-        const wNum = Number(btn.dataset.week);
-        const wObj = window.ROADMAP_28W.find(x => x.week === wNum);
-        if (!wObj) return;
-        const dayFullMap = { Pzt: "Pazartesi", Sal: "Salı", Çar: "Çarşamba", Per: "Perşembe", Cum: "Cuma", Cmt: "Cumartesi" };
-        wObj.days.forEach((d, idx) => {
-          state.plan.push({
-            id: Date.now() + idx,
-            day: dayFullMap[d.day] || d.day,
-            energy: d.day === "Cmt" ? "high" : "mid",
-            task: `[H${wNum}] ${d.ayt} | ${d.tyt} (${d.quota})`,
-            done: !!state.roadmapProgress[d.id]
-          });
-        });
-        saveState();
-        renderRoadmap();
-        btn.textContent = "Aktarıldı ✓";
+        const weekSel = document.getElementById("planWeekFilter");
+        if (weekSel) {
+          weekSel.value = btn.dataset.week;
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       });
     });
   }
+
+  window.renderRoadmapView = renderRoadmap;
 
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -150,5 +190,6 @@
     });
   });
 
+  autoSeedOnce();
   renderRoadmap();
 })();

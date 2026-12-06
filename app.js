@@ -27,7 +27,12 @@ const DEFAULT_STATE = {
   vault: [
     { id: 1, topic: "AYT Fizik - Bağıl Hareket", root: "M3", d3: true, d7: false, d21: false, graduated: false }
   ],
-  schoolExams: [],
+  schoolExams: [
+    { id: 101, name: "11. Sınıf 1. Dönem Yazılı Haftası", date: "2027-01-18" },
+    { id: 102, name: "11. Sınıf 2. Dönem 1. Yazılı Haftası", date: "2027-03-29" },
+    { id: 103, name: "11. Sınıf 2. Dönem 2. Yazılı Haftası", date: "2027-05-17" }
+  ],
+  roadmapSeeded: false,
   pomoLogs: [],
   pastAnswers: {}, // { [qId]: "A"|"B"|"C"|"D"|"E" }
   pastMode: "practice", // "practice" | "exam"
@@ -491,11 +496,29 @@ function renderAll() {
   renderSubjectGrids(allTopics);
   renderRadar();
 
-  // Haftalık Plan
+  // Haftalık Plan (28 Hafta Senkronlu)
+  const weekSel = document.getElementById("planWeekFilter");
+  if (weekSel && window.ROADMAP_28W && weekSel.options.length <= 2) {
+    const curVal = weekSel.value || "1";
+    weekSel.innerHTML = `<option value="ALL">Tüm 28 Hafta (${state.plan.length} Görev)</option>` +
+      window.ROADMAP_28W.map(w => `<option value="${w.week}">${w.title}</option>`).join("") +
+      `<option value="CUSTOM">Özel Eklenenler</option>`;
+    weekSel.value = curVal;
+    if (!weekSel.dataset.bound) {
+      weekSel.dataset.bound = "1";
+      weekSel.addEventListener("change", () => renderAll());
+    }
+  }
+  const activeWeekFilter = weekSel ? weekSel.value : "1";
   const energyIcons = { high: "⚡", mid: "🔋", low: "🪫" };
   const planList = document.getElementById("weeklyPlanList");
   planList.innerHTML = "";
-  state.plan.forEach(p => {
+  const visiblePlan = state.plan.filter(p => {
+    if (activeWeekFilter === "ALL") return true;
+    if (activeWeekFilter === "CUSTOM") return !p.week;
+    return String(p.week || "") === activeWeekFilter;
+  });
+  visiblePlan.forEach(p => {
     const div = document.createElement("div");
     div.className = "plan-item";
     div.innerHTML = `
@@ -505,7 +528,15 @@ function renderAll() {
       </label>
       <button class="btn btn-sm">Sil</button>
     `;
-    div.querySelector("input").addEventListener("change", e => { p.done = e.target.checked; saveState(); });
+    div.querySelector("input").addEventListener("change", e => {
+      p.done = e.target.checked;
+      if (p.roadmapId) {
+        if (!state.roadmapProgress) state.roadmapProgress = {};
+        state.roadmapProgress[p.roadmapId] = p.done;
+      }
+      saveState();
+      if (typeof window.renderRoadmapView === "function") window.renderRoadmapView();
+    });
     div.querySelector("button").addEventListener("click", () => { state.plan = state.plan.filter(x => x.id !== p.id); saveState(); });
     planList.appendChild(div);
   });
