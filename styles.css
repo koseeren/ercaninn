@@ -760,3 +760,22 @@ th { color: var(--muted); font-weight: 600; }
   border-radius: 10px;
   padding: 0.7rem 0.9rem;
 }
+
+/* 7 Aylık Yol Haritası */
+.roadmap-day-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.87rem;
+}
+.roadmap-day-row:last-child { border-bottom: none; }
+.roadmap-day-row.done { opacity: 0.65; }
+.roadmap-check-label { display: flex; align-items: center; gap: 0.45rem; cursor: pointer; }
+.roadmap-check-label input { accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+.roadmap-topics { display: flex; flex-direction: column; gap: 0.15rem; }
+@media (max-width: 768px) {
+  .roadmap-day-row { grid-template-columns: 1fr; }
+}
