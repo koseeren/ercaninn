@@ -33,7 +33,7 @@
   <nav class="tabs" aria-label="Sistem Modülleri">
     <button class="tab-btn active" data-tab="dashboard">Genel Bakış & Ders Yüzdeleri</button>
     <button class="tab-btn" data-tab="radar">Konu Takip Radarı (2028)</button>
-    <button class="tab-btn" data-tab="past-exams">Çıkmış Sorular (TYT 125)</button>
+    <button class="tab-btn" data-tab="past-exams">Çıkmış Sorular (TYT 961)</button>
     <button class="tab-btn" data-tab="plan">Haftalık Plan & YouTube</button>
     <button class="tab-btn" data-tab="pomodoro">Pomodoro Koçu</button>
     <button class="tab-btn" data-tab="exams">Deneme & Kök Neden</button>
@@ -210,10 +210,25 @@
         </div>
 
         <div class="filter-bar">
+          <select id="pastSourceFilter">
+            <option value="MEBİ">MEBİ Son 7 Yıl (836)</option>
+            <option value="Paraf">Paraf 2025 Deneme (125)</option>
+            <option value="ALL">Tüm Kaynaklar (961)</option>
+          </select>
+          <select id="pastYearFilter">
+            <option value="ALL">Tüm Yıllar</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+            <option value="2019">2019</option>
+            <option value="2018">2018</option>
+          </select>
           <div class="inline-form">
-            <button class="btn btn-sm area-filter active" data-area="ALL">Tümü (125)</button>
-            <button class="btn btn-sm area-filter" data-area="Sayısal">Sayısal (60)</button>
-            <button class="btn btn-sm area-filter" data-area="Sözel">Sözel (65)</button>
+            <button class="btn btn-sm area-filter active" data-area="ALL">Tümü</button>
+            <button class="btn btn-sm area-filter" data-area="Sayısal">Sayısal</button>
+            <button class="btn btn-sm area-filter" data-area="Sözel">Sözel</button>
           </div>
           <select id="pastSubjectFilter">
             <option value="ALL">Tüm Dersler</option>
@@ -233,7 +248,9 @@
         </div>
       </article>
 
+      <div id="pastPaginationTop" class="pagination-bar"></div>
       <div id="pastQuestionsContainer" class="questions-grid"></div>
+      <div id="pastPaginationBottom" class="pagination-bar"></div>
     </section>
 
     <!-- TAB 3: HAFTALIK PLAN & YOUTUBE KÜTÜPHANESİ -->
@@ -399,6 +416,10 @@
 
   <script src="curriculum.js"></script>
   <script src="exams-data.js"></script>
+  <script src="data/meb-turkce.js"></script>
+  <script src="data/meb-sosyal.js"></script>
+  <script src="data/meb-mat.js"></script>
+  <script src="data/meb-fen.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

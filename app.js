@@ -595,8 +595,9 @@ function renderAll() {
   renderPastExams();
 }
 
-// ==================== ÇIKMIŞ SORULAR MODÜLÜ (TYT 125 SORU) ====================
-const pastFilters = { area: "ALL", subject: "ALL", maarif: "ALL", solve: "ALL" };
+// ==================== ÇIKMIŞ SORULAR MODÜLÜ (TYT 961 SORU: MEBİ 836 + PARAF 125) ====================
+const pastFilters = { source: "MEBİ", year: "ALL", area: "ALL", subject: "ALL", maarif: "ALL", solve: "ALL", page: 1 };
+const PAST_PAGE_SIZE = 25;
 
 const MAARIF_LABELS = {
   uyumlu: { text: "✅ Maarif Uyumlu", cls: "status-green" },
@@ -604,10 +605,30 @@ const MAARIF_LABELS = {
   elendi: { text: "🚫 Müfredat Dışı", cls: "status-red" }
 };
 
+function getAllPastQuestions() {
+  const meb = (window.MEB_TYT_QUESTIONS || []).map(q => ({ ...q, source: q.source || "MEBİ" }));
+  const paraf = (window.PARAF_TYT_EXAM || []).map(q => ({ ...q, source: q.source || "Paraf" }));
+  return [...meb, ...paraf];
+}
+
+document.getElementById("pastSourceFilter").addEventListener("change", e => {
+  pastFilters.source = e.target.value;
+  pastFilters.subject = "ALL";
+  pastFilters.page = 1;
+  renderPastExams();
+});
+
+document.getElementById("pastYearFilter").addEventListener("change", e => {
+  pastFilters.year = e.target.value;
+  pastFilters.page = 1;
+  renderPastExams();
+});
+
 document.querySelectorAll(".area-filter").forEach(btn => {
   btn.addEventListener("click", () => {
     pastFilters.area = btn.dataset.area;
     pastFilters.subject = "ALL";
+    pastFilters.page = 1;
     document.querySelectorAll(".area-filter").forEach(b => b.classList.toggle("active", b === btn));
     renderPastExams();
   });
@@ -615,14 +636,17 @@ document.querySelectorAll(".area-filter").forEach(btn => {
 
 document.getElementById("pastSubjectFilter").addEventListener("change", e => {
   pastFilters.subject = e.target.value;
+  pastFilters.page = 1;
   renderPastExams();
 });
 document.getElementById("pastMaarifFilter").addEventListener("change", e => {
   pastFilters.maarif = e.target.value;
+  pastFilters.page = 1;
   renderPastExams();
 });
 document.getElementById("pastSolveFilter").addEventListener("change", e => {
   pastFilters.solve = e.target.value;
+  pastFilters.page = 1;
   renderPastExams();
 });
 
@@ -662,9 +686,37 @@ function calcStats(questions) {
   return { total: questions.length, solved, correct, wrong, blank, net, accPct, compPct };
 }
 
+function renderPagination(el, totalItems, totalPages) {
+  if (totalItems <= PAST_PAGE_SIZE) {
+    el.innerHTML = `<span class="muted">Toplam ${totalItems} soru gösteriliyor</span>`;
+    return;
+  }
+  el.innerHTML = `
+    <span class="muted">Sayfa <strong>${pastFilters.page} / ${totalPages}</strong> (Toplam ${totalItems} soru)</span>
+    <div class="inline-form">
+      <button class="btn btn-sm prev-page-btn" ${pastFilters.page <= 1 ? "disabled" : ""}>← Önceki</button>
+      <button class="btn btn-sm next-page-btn" ${pastFilters.page >= totalPages ? "disabled" : ""}>Sonraki →</button>
+    </div>
+  `;
+  const prevBtn = el.querySelector(".prev-page-btn");
+  const nextBtn = el.querySelector(".next-page-btn");
+  if (prevBtn) prevBtn.addEventListener("click", () => {
+    if (pastFilters.page > 1) { pastFilters.page--; renderPastExams(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  });
+  if (nextBtn) nextBtn.addEventListener("click", () => {
+    if (pastFilters.page < totalPages) { pastFilters.page++; renderPastExams(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  });
+}
+
 function renderPastExams() {
-  const allQ = window.PARAF_TYT_EXAM || [];
-  if (!allQ.length) return;
+  const rawAll = getAllPastQuestions();
+  if (!rawAll.length) return;
+
+  const scopedBase = rawAll.filter(q => {
+    if (pastFilters.source !== "ALL" && q.source !== pastFilters.source) return false;
+    if (pastFilters.year !== "ALL" && String(q.year || "") !== pastFilters.year) return false;
+    return true;
+  });
 
   const isPractice = state.pastMode === "practice";
   const showResults = isPractice || state.pastExamFinished;
@@ -673,24 +725,32 @@ function renderPastExams() {
   document.getElementById("pastModeExam").classList.toggle("active", !isPractice);
   document.getElementById("pastFinishExamBtn").classList.toggle("hidden", isPractice || state.pastExamFinished);
 
-  // Ders dropdown güncelle
-  const areaScoped = pastFilters.area === "ALL" ? allQ : allQ.filter(q => q.area === pastFilters.area);
+  const sayList = scopedBase.filter(q => q.area === "Sayısal");
+  const sozList = scopedBase.filter(q => q.area === "Sözel");
+
+  document.querySelectorAll(".area-filter").forEach(btn => {
+    const a = btn.dataset.area;
+    if (a === "ALL") btn.textContent = `Tümü (${scopedBase.length})`;
+    else if (a === "Sayısal") btn.textContent = `Sayısal (${sayList.length})`;
+    else if (a === "Sözel") btn.textContent = `Sözel (${sozList.length})`;
+  });
+
+  const areaScoped = pastFilters.area === "ALL" ? scopedBase : scopedBase.filter(q => q.area === pastFilters.area);
   const subjects = [...new Set(areaScoped.map(q => q.subject))];
   const subjSelect = document.getElementById("pastSubjectFilter");
   subjSelect.innerHTML = `<option value="ALL">Tüm Dersler (${areaScoped.length})</option>` +
     subjects.map(s => `<option value="${s}">${s}</option>`).join("");
   subjSelect.value = subjects.includes(pastFilters.subject) ? pastFilters.subject : "ALL";
 
-  // Genel & Alan Bazlı İstatistikler
-  const totalStats = calcStats(allQ);
-  const sayStats = calcStats(allQ.filter(q => q.area === "Sayısal"));
-  const sozStats = calcStats(allQ.filter(q => q.area === "Sözel"));
+  const totalStats = calcStats(scopedBase);
+  const sayStats = calcStats(sayList);
+  const sozStats = calcStats(sozList);
 
   document.getElementById("pastExamKpis").innerHTML = `
     <div class="kpi-card"><div class="kpi-label">Çözülen Soru</div><div class="kpi-value">${totalStats.solved} / ${totalStats.total}</div></div>
-    <div class="kpi-card"><div class="kpi-label">Toplam TYT Net</div><div class="kpi-value">${showResults ? totalStats.net : "—"}</div></div>
-    <div class="kpi-card"><div class="kpi-label">Sayısal Net (60)</div><div class="kpi-value">${showResults ? sayStats.net : "—"}</div></div>
-    <div class="kpi-card"><div class="kpi-label">Sözel Net (65)</div><div class="kpi-value">${showResults ? sozStats.net : "—"}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Toplam Net</div><div class="kpi-value">${showResults ? totalStats.net : "—"}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Sayısal Net (${sayList.length})</div><div class="kpi-value">${showResults ? sayStats.net : "—"}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Sözel Net (${sozList.length})</div><div class="kpi-value">${showResults ? sozStats.net : "—"}</div></div>
   `;
 
   document.getElementById("areaBreakdown").innerHTML = [
@@ -710,15 +770,14 @@ function renderPastExams() {
     </div>
   `).join("");
 
-  // Ders Bazlı İstatistikler
-  const allSubjects = [...new Set(allQ.map(q => q.subject))];
+  const allSubjects = [...new Set(scopedBase.map(q => q.subject))];
   document.getElementById("pastSubjectStats").innerHTML = allSubjects.map(subj => {
-    const qs = allQ.filter(q => q.subject === subj);
+    const qs = scopedBase.filter(q => q.subject === subj);
     const st = calcStats(qs);
     const pct = showResults && st.solved ? st.accPct : st.compPct;
     const barCls = pct >= 75 ? "green" : pct >= 45 ? "yellow" : "red";
     return `
-      <div class="subject-card" onclick="document.getElementById('pastSubjectFilter').value='${subj}';pastFilters.subject='${subj}';renderPastExams();">
+      <div class="subject-card" onclick="document.getElementById('pastSubjectFilter').value='${subj}';pastFilters.subject='${subj}';pastFilters.page=1;renderPastExams();">
         <div class="subject-card-top">
           <div class="subject-title">${subj}</div>
           <span class="badge ${qs[0].area === "Sayısal" ? "badge-ayt" : "badge-tyt"}">${qs[0].area}</span>
@@ -732,9 +791,8 @@ function renderPastExams() {
     `;
   }).join("");
 
-  // Konu Bazlı Kontrol Radarı
   const topicMap = new Map();
-  for (const q of allQ) {
+  for (const q of scopedBase) {
     const given = state.pastAnswers[q.id];
     if (!given) continue;
     const key = `${q.subject} — ${q.topic}`;
@@ -755,9 +813,7 @@ function renderPastExams() {
     }).join("");
   }
 
-  // Soruları Filtrele & Render Et
-  const visibleQ = allQ.filter(q => {
-    if (pastFilters.area !== "ALL" && q.area !== pastFilters.area) return false;
+  const visibleQ = areaScoped.filter(q => {
     if (pastFilters.subject !== "ALL" && q.subject !== pastFilters.subject) return false;
     if (pastFilters.maarif !== "ALL" && q.maarif !== pastFilters.maarif) return false;
     const given = state.pastAnswers[q.id];
@@ -767,11 +823,19 @@ function renderPastExams() {
     return true;
   });
 
+  const totalPages = Math.max(1, Math.ceil(visibleQ.length / PAST_PAGE_SIZE));
+  if (pastFilters.page > totalPages) pastFilters.page = totalPages;
+  const startIdx = (pastFilters.page - 1) * PAST_PAGE_SIZE;
+  const pagedQ = visibleQ.slice(startIdx, startIdx + PAST_PAGE_SIZE);
+
+  renderPagination(document.getElementById("pastPaginationTop"), visibleQ.length, totalPages);
+  renderPagination(document.getElementById("pastPaginationBottom"), visibleQ.length, totalPages);
+
   const qContainer = document.getElementById("pastQuestionsContainer");
   qContainer.innerHTML = "";
   const letters = ["A", "B", "C", "D", "E"];
 
-  visibleQ.forEach(q => {
+  pagedQ.forEach(q => {
     const given = state.pastAnswers[q.id];
     const isCorrect = given && given === q.ans;
     const isWrong = given && given !== q.ans;
@@ -783,6 +847,7 @@ function renderPastExams() {
       <div class="q-header">
         <div class="q-badges">
           <span class="badge ${q.area === "Sayısal" ? "badge-ayt" : "badge-tyt"}">${q.area} • ${q.subject} #${q.no}</span>
+          <span class="badge">${q.source}${q.year ? ` ${q.year}` : ""}</span>
           <span class="status-pill ${mInfo.cls}">${mInfo.text}</span>
           <span class="badge">Konu: ${q.topic}</span>
         </div>
