@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2028 Maarif Modeli YKS Takip Sistemi</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">M28</div>
+      <div>
+        <h1>2028 Maarif Modeli YKS Takip Sistemi</h1>
+        <p class="subtitle">11. Sınıf Sayısal • Çift Motorlu Performans Kokpiti</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="mode-switch" role="group" aria-label="Kullanıcı Modu">
+        <button class="mode-btn active" data-mode="student">Öğrenci Modu</button>
+        <button class="mode-btn" data-mode="coach">Koç Modu</button>
+      </div>
+      <button id="exportBtn" class="btn btn-secondary" title="Verileri JSON olarak indir">Dışa Aktar</button>
+      <label class="btn btn-secondary" title="JSON yedeği yükle">
+        İçe Aktar
+        <input type="file" id="importInput" accept="application/json" hidden />
+      </label>
+    </div>
+  </header>
+
+  <div id="examAlertBanner" class="alert-banner hidden"></div>
+
+  <nav class="tabs" aria-label="Sistem Modülleri">
+    <button class="tab-btn active" data-tab="dashboard">Genel Bakış & Çift Motor</button>
+    <button class="tab-btn" data-tab="radar">Konu Radarı</button>
+    <button class="tab-btn" data-tab="plan">Haftalık Plan & YouTube</button>
+    <button class="tab-btn" data-tab="pomodoro">Pomodoro Koçu</button>
+    <button class="tab-btn" data-tab="exams">Deneme & Kök Neden</button>
+    <button class="tab-btn" data-tab="vault">Hata Kumbarası & Takvim</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: GENEL BAKIŞ & ÇİFT MOTOR -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="grid-4" id="kpiCards"></div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <h2>Çift Motorlu 11. Sınıf Dengesi</h2>
+            <span class="badge">%70 AYT + %30 TYT</span>
+          </div>
+          <div class="motor-block">
+            <div class="motor-row">
+              <span>Ana Motor (11. Sınıf AYT & OBP)</span>
+              <strong id="mainMotorPct">%0</strong>
+            </div>
+            <div class="progress-track"><div id="mainMotorBar" class="progress-fill blue"></div></div>
+          </div>
+          <div class="motor-block">
+            <div class="motor-row">
+              <span>Yardımcı Motor (Günlük TYT Rutini)</span>
+              <strong id="auxMotorPct">%0</strong>
+            </div>
+            <div class="progress-track"><div id="auxMotorBar" class="progress-fill green"></div></div>
+          </div>
+          <div class="daily-routines">
+            <h3>Günlük TYT Sıcak Tutma Rutini</h3>
+            <div class="routine-item">
+              <label>
+                <span>Paragraf (Hedef: 20 soru)</span>
+                <input type="number" id="dailyParagraph" min="0" max="100" value="0" />
+              </label>
+              <button class="btn btn-sm" id="add20Para">+20</button>
+            </div>
+            <div class="routine-item">
+              <label>
+                <span>TYT Mat / Geo (Hedef: 15 soru)</span>
+                <input type="number" id="dailyTytMath" min="0" max="100" value="0" />
+              </label>
+              <button class="btn btn-sm" id="add15Math">+15</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Pazar Check-Up Özeti</h2>
+            <span class="badge">Modül 8</span>
+          </div>
+          <ul class="checkup-list" id="sundayCheckup"></ul>
+          <div class="next-move">
+            <strong>🎯 Sıradaki Hamle:</strong>
+            <span id="nextMoveText">Veriler analiz ediliyor...</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: KONU HAKİMİYET & TRAFİK IŞIĞI RADARI -->
+    <section id="tab-radar" class="tab-panel">
+      <article class="card">
+        <div class="card-header">
+          <h2>TYT-AYT Konu Hakimiyet & Trafik Işığı Radarı</h2>
+          <form id="addTopicForm" class="inline-form">
+            <select id="topicSubject">
+              <option value="AYT Matematik">AYT Matematik</option>
+              <option value="AYT Fizik">AYT Fizik</option>
+              <option value="AYT Kimya">AYT Kimya</option>
+              <option value="AYT Biyoloji">AYT Biyoloji</option>
+            </select>
+            <input type="text" id="topicName" placeholder="Yeni konu adı..." required />
+            <button type="submit" class="btn btn-primary">Konu Ekle</button>
+          </form>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ders</th>
+                <th>Konu</th>
+                <th>1. MEB & Video</th>
+                <th>2. Kavrama</th>
+                <th>3. Beceri Temelli</th>
+                <th>4. Maarif Çıkmış</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody id="radarTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: HAFTALIK PLAN & YOUTUBE KÜTÜPHANESİ -->
+    <section id="tab-plan" class="tab-panel">
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <h2>Bilişsel Enerji Bloklu Haftalık Plan</h2>
+            <span class="badge">⚡ 🔋 🪫</span>
+          </div>
+          <form id="addPlanForm" class="inline-form">
+            <select id="planDay">
+              <option>Pazartesi</option><option>Salı</option><option>Çarşamba</option>
+              <option>Perşembe</option><option>Cuma</option><option>Cumartesi</option><option>Pazar</option>
+            </select>
+            <select id="planEnergy">
+              <option value="high">⚡ Yüksek Odak</option>
+              <option value="mid">🔋 Orta Odak</option>
+              <option value="low">🪫 Düşük Odak</option>
+            </select>
+            <input type="text" id="planTask" placeholder="Görev (örn. AYT Fizik - Vektörler 30 soru)" required />
+            <button type="submit" class="btn btn-primary">Ekle</button>
+          </form>
+          <div id="weeklyPlanList" class="plan-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Haftalık Revize YouTube Kütüphanesi</h2>
+            <span class="badge">Modül 5</span>
+          </div>
+          <p class="muted">Kırmızı/Sarı konularına ve kök neden eksikliklerine göre doğrudan arama bağlantıları:</p>
+          <div id="youtubeList" class="yt-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 4: POMODORO KOÇU -->
+    <section id="tab-pomodoro" class="tab-panel">
+      <div class="grid-2">
+        <article class="card pomodoro-card">
+          <h2>Entegre Pomodoro & Derin Odak Koçu</h2>
+          <div class="protocol-buttons">
+            <button class="btn btn-secondary proto-btn active" data-work="50" data-break="10" data-name="Protokol A – Derin Analitik Odak (50/10)">Protokol A (50/10)</button>
+            <button class="btn btn-secondary proto-btn" data-work="25" data-break="5" data-name="Protokol B – Klasik Ritmik Odak (25/5)">Protokol B (25/5)</button>
+            <button class="btn btn-secondary proto-btn" data-work="40" data-break="10" data-name="Protokol C – Deneme & Hız Sprinti (40/10)">Protokol C (40/10)</button>
+          </div>
+          <p id="activeProtoLabel" class="proto-label">Protokol A – Derin Analitik Odak (50/10)</p>
+          <div class="timer-display" id="timerDisplay">50:00</div>
+          <div class="timer-controls">
+            <button id="startTimerBtn" class="btn btn-primary">Başlat</button>
+            <button id="pauseTimerBtn" class="btn btn-secondary">Duraklat</button>
+            <button id="resetTimerBtn" class="btn btn-secondary">Sıfırla</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Seans Hedefi & Mola Hijyeni</h2>
+          <div class="hygiene-box">
+            <h3>Mola Hijyeni Kuralı</h3>
+            <ul>
+              <li>Sosyal medya veya kısa video kaydırmak yasak.</li>
+              <li>1 bardak su iç, 20 saniye uzağa bakarak gözünü dinlendir.</li>
+              <li>Omuz ve boyun esnetme hareketi yap.</li>
+            </ul>
+          </div>
+          <div class="form-stack">
+            <label>Seans Hedefi:
+              <input type="text" id="pomoGoal" placeholder="Örn: AYT Mat Polinomlar 25 beceri temelli soru" />
+            </label>
+            <label>Mola Sonrası Rapor:
+              <input type="text" id="pomoReport" placeholder="Kaç doğru, kaç yanlış, hangi [M] kodu?" />
+            </label>
+            <button id="savePomoLog" class="btn btn-primary">Seansı Kaydet</button>
+          </div>
+          <div id="pomoLogs" class="mini-logs"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 5: DENEME ANALİZİ & KÖK NEDEN MATRİSİ -->
+    <section id="tab-exams" class="tab-panel">
+      <div class="grid-2">
+        <article class="card">
+          <h2>Deneme Sonucu & Kök Neden Girişi</h2>
+          <form id="addExamForm" class="form-stack">
+            <div class="grid-2">
+              <label>Deneme Adı <input type="text" id="examTitle" placeholder="Örn: TYT Genel #4" required /></label>
+              <label>Tür
+                <select id="examType">
+                  <option value="TYT">TYT Genel</option>
+                  <option value="AYT">AYT Sayısal</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid-2">
+              <label>Toplam Net <input type="number" step="0.25" id="examNet" placeholder="Örn: 84.5" required /></label>
+              <label>Baskın Kök Neden
+                <select id="examRoot">
+                  <option value="M1">[M1] Kavram Körü</option>
+                  <option value="M2">[M2] Süreç & Kurgu Hatası</option>
+                  <option value="M3">[M3] Bağlam & Yorum Hatası</option>
+                  <option value="M4">[M4] İşlem & Hız Hatası</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Denemeyi Kaydet</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2>Maarif Kök Neden Reçete Rehberi</h2>
+          <ul class="recipe-list">
+            <li><strong>[M1] Kavram Körü:</strong> Soru çözmeyi durdur, MEB ders kitabındaki kavram haritasını oku.</li>
+            <li><strong>[M2] Süreç & Kurgu:</strong> Soruyu 3 adıma böl (Verilenler → İstenen → Ara Köprü İlke).</li>
+            <li><strong>[M3] Bağlam & Yorum:</strong> Grafik eksen birimlerini ve soru kökündeki anahtar kelimeleri daire içine al.</li>
+            <li><strong>[M4] İşlem & Hız:</strong> İlgili üniteden kronometreli 20 soruluk hız taraması yap.</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="card">
+        <h2>Deneme Geçmişi</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tarih</th><th>Deneme</th><th>Tür</th><th>Net</th><th>Baskın Kök Neden</th><th>Reçete</th></tr>
+            </thead>
+            <tbody id="examTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 6: 3-7-21 HATA KUMBARASI, KAYNAKLAR & YAZILI TAKVİMİ -->
+    <section id="tab-vault" class="tab-panel">
+      <div class="grid-2">
+        <article class="card">
+          <h2>3–7–21 Hata Kumbarası</h2>
+          <form id="addVaultForm" class="inline-form">
+            <input type="text" id="vaultTopic" placeholder="Ders - Konu (örn. AYT Fizik - Atışlar)" required />
+            <select id="vaultRoot">
+              <option value="M1">[M1]</option><option value="M2">[M2]</option>
+              <option value="M3">[M3]</option><option value="M4">[M4]</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Kumbaraya At</button>
+          </form>
+          <div id="vaultList" class="vault-list"></div>
+        </article>
+
+        <article class="card">
+          <h2>Okul Yazılı Takvimi & Yazılı Modu</h2>
+          <form id="addSchoolExamForm" class="inline-form">
+            <input type="text" id="schoolExamName" placeholder="Örn: 11. Sınıf Fizik 1. Yazılı" required />
+            <input type="date" id="schoolExamDate" required />
+            <button type="submit" class="btn btn-primary">Takvime Ekle</button>
+          </form>
+          <div id="schoolExamList" class="vault-list"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
