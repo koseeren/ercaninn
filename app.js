@@ -28,7 +28,10 @@ const DEFAULT_STATE = {
     { id: 1, topic: "AYT Fizik - Bağıl Hareket", root: "M3", d3: true, d7: false, d21: false, graduated: false }
   ],
   schoolExams: [],
-  pomoLogs: []
+  pomoLogs: [],
+  pastAnswers: {}, // { [qId]: "A"|"B"|"C"|"D"|"E" }
+  pastMode: "practice", // "practice" | "exam"
+  pastExamFinished: false
 };
 
 const ROOT_RECIPES = {
@@ -588,6 +591,263 @@ function renderAll() {
   document.getElementById("nextMoveText").textContent = firstRed11
     ? `${firstRed11.subject} – ${firstRed11.name} konusunu Kırmızıdan çıkarmak için 1 Pomodoro (50/10) başlat.`
     : "Günlük 20 Paragraf + 15 TYT Matematik rutinini tamamla.";
+
+  renderPastExams();
+}
+
+// ==================== ÇIKMIŞ SORULAR MODÜLÜ (TYT 125 SORU) ====================
+const pastFilters = { area: "ALL", subject: "ALL", maarif: "ALL", solve: "ALL" };
+
+const MAARIF_LABELS = {
+  uyumlu: { text: "✅ Maarif Uyumlu", cls: "status-green" },
+  donusturulmus: { text: "⚠️ Dönüştürülmüş", cls: "status-yellow" },
+  elendi: { text: "🚫 Müfredat Dışı", cls: "status-red" }
+};
+
+document.querySelectorAll(".area-filter").forEach(btn => {
+  btn.addEventListener("click", () => {
+    pastFilters.area = btn.dataset.area;
+    pastFilters.subject = "ALL";
+    document.querySelectorAll(".area-filter").forEach(b => b.classList.toggle("active", b === btn));
+    renderPastExams();
+  });
+});
+
+document.getElementById("pastSubjectFilter").addEventListener("change", e => {
+  pastFilters.subject = e.target.value;
+  renderPastExams();
+});
+document.getElementById("pastMaarifFilter").addEventListener("change", e => {
+  pastFilters.maarif = e.target.value;
+  renderPastExams();
+});
+document.getElementById("pastSolveFilter").addEventListener("change", e => {
+  pastFilters.solve = e.target.value;
+  renderPastExams();
+});
+
+document.getElementById("pastModePractice").addEventListener("click", () => {
+  state.pastMode = "practice";
+  state.pastExamFinished = false;
+  saveState();
+});
+document.getElementById("pastModeExam").addEventListener("click", () => {
+  state.pastMode = "exam";
+  state.pastExamFinished = false;
+  saveState();
+});
+document.getElementById("pastFinishExamBtn").addEventListener("click", () => {
+  state.pastExamFinished = true;
+  saveState();
+});
+document.getElementById("pastResetBtn").addEventListener("click", () => {
+  if (!confirm("Tüm çıkmış soru cevapların sıfırlansın mı?")) return;
+  state.pastAnswers = {};
+  state.pastExamFinished = false;
+  saveState();
+});
+
+function calcStats(questions) {
+  let correct = 0, wrong = 0, blank = 0;
+  for (const q of questions) {
+    const given = state.pastAnswers[q.id];
+    if (!given) blank++;
+    else if (given === q.ans) correct++;
+    else wrong++;
+  }
+  const solved = correct + wrong;
+  const net = +(correct - wrong / 4).toFixed(2);
+  const accPct = solved ? Math.round((correct / solved) * 100) : 0;
+  const compPct = questions.length ? Math.round((solved / questions.length) * 100) : 0;
+  return { total: questions.length, solved, correct, wrong, blank, net, accPct, compPct };
+}
+
+function renderPastExams() {
+  const allQ = window.PARAF_TYT_EXAM || [];
+  if (!allQ.length) return;
+
+  const isPractice = state.pastMode === "practice";
+  const showResults = isPractice || state.pastExamFinished;
+
+  document.getElementById("pastModePractice").classList.toggle("active", isPractice);
+  document.getElementById("pastModeExam").classList.toggle("active", !isPractice);
+  document.getElementById("pastFinishExamBtn").classList.toggle("hidden", isPractice || state.pastExamFinished);
+
+  // Ders dropdown güncelle
+  const areaScoped = pastFilters.area === "ALL" ? allQ : allQ.filter(q => q.area === pastFilters.area);
+  const subjects = [...new Set(areaScoped.map(q => q.subject))];
+  const subjSelect = document.getElementById("pastSubjectFilter");
+  subjSelect.innerHTML = `<option value="ALL">Tüm Dersler (${areaScoped.length})</option>` +
+    subjects.map(s => `<option value="${s}">${s}</option>`).join("");
+  subjSelect.value = subjects.includes(pastFilters.subject) ? pastFilters.subject : "ALL";
+
+  // Genel & Alan Bazlı İstatistikler
+  const totalStats = calcStats(allQ);
+  const sayStats = calcStats(allQ.filter(q => q.area === "Sayısal"));
+  const sozStats = calcStats(allQ.filter(q => q.area === "Sözel"));
+
+  document.getElementById("pastExamKpis").innerHTML = `
+    <div class="kpi-card"><div class="kpi-label">Çözülen Soru</div><div class="kpi-value">${totalStats.solved} / ${totalStats.total}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Toplam TYT Net</div><div class="kpi-value">${showResults ? totalStats.net : "—"}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Sayısal Net (60)</div><div class="kpi-value">${showResults ? sayStats.net : "—"}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Sözel Net (65)</div><div class="kpi-value">${showResults ? sozStats.net : "—"}</div></div>
+  `;
+
+  document.getElementById("areaBreakdown").innerHTML = [
+    { name: "Sayısal (Mat + Fen)", st: sayStats, cls: "blue" },
+    { name: "Sözel (Türkçe + Sosyal)", st: sozStats, cls: "green" }
+  ].map(a => `
+    <div class="area-box">
+      <div class="area-box-top">
+        <span>${a.name}</span>
+        <span>${showResults ? `%${a.st.accPct} Doğruluk` : `%${a.st.compPct} Çözüldü`}</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill ${a.cls}" style="width:${showResults ? a.st.accPct : a.st.compPct}%"></div></div>
+      <div class="area-box-stats" style="margin-top:0.45rem;">
+        <span>Çözülen: <strong>${a.st.solved}/${a.st.total}</strong></span>
+        ${showResults ? `<span>D: <strong>${a.st.correct}</strong></span><span>Y: <strong>${a.st.wrong}</strong></span><span>Net: <strong>${a.st.net}</strong></span>` : ""}
+      </div>
+    </div>
+  `).join("");
+
+  // Ders Bazlı İstatistikler
+  const allSubjects = [...new Set(allQ.map(q => q.subject))];
+  document.getElementById("pastSubjectStats").innerHTML = allSubjects.map(subj => {
+    const qs = allQ.filter(q => q.subject === subj);
+    const st = calcStats(qs);
+    const pct = showResults && st.solved ? st.accPct : st.compPct;
+    const barCls = pct >= 75 ? "green" : pct >= 45 ? "yellow" : "red";
+    return `
+      <div class="subject-card" onclick="document.getElementById('pastSubjectFilter').value='${subj}';pastFilters.subject='${subj}';renderPastExams();">
+        <div class="subject-card-top">
+          <div class="subject-title">${subj}</div>
+          <span class="badge ${qs[0].area === "Sayısal" ? "badge-ayt" : "badge-tyt"}">${qs[0].area}</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill ${barCls}" style="width:${pct}%"></div></div>
+        <div class="subject-meta">
+          <span>${showResults ? `${st.correct}D ${st.wrong}Y (${st.net} Net)` : `${st.solved}/${st.total} çözüldü`}</span>
+          <span class="subject-pct">%${pct}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Konu Bazlı Kontrol Radarı
+  const topicMap = new Map();
+  for (const q of allQ) {
+    const given = state.pastAnswers[q.id];
+    if (!given) continue;
+    const key = `${q.subject} — ${q.topic}`;
+    if (!topicMap.has(key)) topicMap.set(key, { key, total: 0, correct: 0 });
+    const entry = topicMap.get(key);
+    entry.total += 1;
+    if (given === q.ans) entry.correct += 1;
+  }
+  const topicListEl = document.getElementById("pastTopicControl");
+  if (!topicMap.size || !showResults) {
+    topicListEl.innerHTML = `<p class="muted">${!showResults ? "Deneme bitirildiğinde konu bazlı analiz görünecek." : "Henüz soru çözülmedi. Soruları çözdükçe konu başarı oranların burada görünecek."}</p>`;
+  } else {
+    const sortedTopics = Array.from(topicMap.values()).sort((a, b) => (a.correct / a.total) - (b.correct / b.total));
+    topicListEl.innerHTML = sortedTopics.map(t => {
+      const pct = Math.round((t.correct / t.total) * 100);
+      const cls = pct >= 75 ? "status-green" : pct >= 50 ? "status-yellow" : "status-red";
+      return `<div class="topic-control-item"><span>${t.key} (${t.correct}/${t.total})</span><span class="status-pill ${cls}">%${pct}</span></div>`;
+    }).join("");
+  }
+
+  // Soruları Filtrele & Render Et
+  const visibleQ = allQ.filter(q => {
+    if (pastFilters.area !== "ALL" && q.area !== pastFilters.area) return false;
+    if (pastFilters.subject !== "ALL" && q.subject !== pastFilters.subject) return false;
+    if (pastFilters.maarif !== "ALL" && q.maarif !== pastFilters.maarif) return false;
+    const given = state.pastAnswers[q.id];
+    if (pastFilters.solve === "unsolved" && given) return false;
+    if (pastFilters.solve === "correct" && (!given || given !== q.ans)) return false;
+    if (pastFilters.solve === "wrong" && (!given || given === q.ans)) return false;
+    return true;
+  });
+
+  const qContainer = document.getElementById("pastQuestionsContainer");
+  qContainer.innerHTML = "";
+  const letters = ["A", "B", "C", "D", "E"];
+
+  visibleQ.forEach(q => {
+    const given = state.pastAnswers[q.id];
+    const isCorrect = given && given === q.ans;
+    const isWrong = given && given !== q.ans;
+    const mInfo = MAARIF_LABELS[q.maarif] || MAARIF_LABELS.uyumlu;
+
+    const card = document.createElement("article");
+    card.className = `q-card ${showResults && isCorrect ? "is-correct" : ""} ${showResults && isWrong ? "is-wrong" : ""}`;
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-badges">
+          <span class="badge ${q.area === "Sayısal" ? "badge-ayt" : "badge-tyt"}">${q.area} • ${q.subject} #${q.no}</span>
+          <span class="status-pill ${mInfo.cls}">${mInfo.text}</span>
+          <span class="badge">Konu: ${q.topic}</span>
+        </div>
+        <span class="muted">PDF Sayfa ${q.page}</span>
+      </div>
+      <p class="q-text">${q.q}</p>
+      <div class="q-options">
+        ${q.opts.map((optText, i) => {
+          const L = letters[i];
+          let cls = "";
+          if (showResults && given) {
+            if (L === q.ans) cls = "correct";
+            else if (L === given) cls = "wrong";
+          } else if (given === L) {
+            cls = "selected";
+          }
+          return `<button class="opt-btn ${cls}" data-letter="${L}"><span class="opt-letter">${L}</span><span>${optText}</span></button>`;
+        }).join("")}
+      </div>
+      ${showResults && given ? `
+        <div class="q-footer">
+          <span>${isCorrect ? "✅ Doğru Cevap!" : `❌ Yanlış (Doğru Cevap: <strong>${q.ans}</strong>)`}</span>
+          ${isWrong ? `
+            <div class="inline-form">
+              <select class="root-select">
+                <option value="M1">[M1] Kavram</option>
+                <option value="M2">[M2] Kurgu</option>
+                <option value="M3">[M3] Bağlam</option>
+                <option value="M4">[M4] Hız</option>
+              </select>
+              <button class="btn btn-sm add-vault-btn">Hata Kumbarasına At</button>
+            </div>
+          ` : ""}
+        </div>
+      ` : ""}
+    `;
+
+    card.querySelectorAll(".opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.pastAnswers[q.id] = btn.dataset.letter;
+        saveState();
+      });
+    });
+
+    const vaultBtn = card.querySelector(".add-vault-btn");
+    if (vaultBtn) {
+      vaultBtn.addEventListener("click", () => {
+        const root = card.querySelector(".root-select").value;
+        state.vault.unshift({
+          id: Date.now(),
+          topic: `${q.subject} #${q.no} (${q.topic})`,
+          root,
+          d3: false,
+          d7: false,
+          d21: false,
+          graduated: false
+        });
+        vaultBtn.textContent = "Eklendi ✓";
+        vaultBtn.disabled = true;
+        saveState();
+      });
+    }
+
+    qContainer.appendChild(card);
+  });
 }
 
 renderAll();

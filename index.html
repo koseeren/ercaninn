@@ -33,6 +33,7 @@
   <nav class="tabs" aria-label="Sistem Modülleri">
     <button class="tab-btn active" data-tab="dashboard">Genel Bakış & Ders Yüzdeleri</button>
     <button class="tab-btn" data-tab="radar">Konu Takip Radarı (2028)</button>
+    <button class="tab-btn" data-tab="past-exams">Çıkmış Sorular (TYT 125)</button>
     <button class="tab-btn" data-tab="plan">Haftalık Plan & YouTube</button>
     <button class="tab-btn" data-tab="pomodoro">Pomodoro Koçu</button>
     <button class="tab-btn" data-tab="exams">Deneme & Kök Neden</button>
@@ -167,6 +168,72 @@
       </article>
 
       <div id="radarGroupsContainer" class="radar-groups"></div>
+    </section>
+
+    <!-- TAB 2.5: ÇIKMIŞ SORULAR (TYT 125 SORU) -->
+    <section id="tab-past-exams" class="tab-panel">
+      <div class="grid-4" id="pastExamKpis"></div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <h2>Sayısal & Sözel Net Analizi</h2>
+            <span class="badge">4 Yanlış 1 Doğruyu Götürür</span>
+          </div>
+          <div id="areaBreakdown" class="area-breakdown"></div>
+          <h3 style="margin-top:1rem;">Ders Bazlı Doğruluk & Tamamlama</h3>
+          <div id="pastSubjectStats" class="subject-progress-grid compact"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Konu Bazlı Kontrol Radarı</h2>
+            <span class="badge">Otomatik Teşhis</span>
+          </div>
+          <p class="muted">Çözdüğün soruların TYT konularına göre başarı oranı (Kırmızı konular tekrar edilmeli):</p>
+          <div id="pastTopicControl" class="topic-control-list"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2>2018–2024 TYT Çıkmış Sorular Çözüm Alanı</h2>
+            <p class="muted" id="pastExamSubtitle">Sayısal ve Sözel olarak ayırıp çözebilir, yanlışlarını Hata Kumbarasına atabilirsin.</p>
+          </div>
+          <div class="inline-form">
+            <button id="pastModePractice" class="btn btn-sm active">Alıştırma (Anında Kontrol)</button>
+            <button id="pastModeExam" class="btn btn-sm">Deneme Modu</button>
+            <button id="pastFinishExamBtn" class="btn btn-primary btn-sm hidden">Denemeyi Bitir & Puanla</button>
+            <button id="pastResetBtn" class="btn btn-secondary btn-sm">Cevapları Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="inline-form">
+            <button class="btn btn-sm area-filter active" data-area="ALL">Tümü (125)</button>
+            <button class="btn btn-sm area-filter" data-area="Sayısal">Sayısal (60)</button>
+            <button class="btn btn-sm area-filter" data-area="Sözel">Sözel (65)</button>
+          </div>
+          <select id="pastSubjectFilter">
+            <option value="ALL">Tüm Dersler</option>
+          </select>
+          <select id="pastMaarifFilter">
+            <option value="ALL">Tüm Maarif Etiketleri</option>
+            <option value="uyumlu">✅ Maarif Uyumlu</option>
+            <option value="donusturulmus">⚠️ Dönüştürülmüş</option>
+            <option value="elendi">🚫 Müfredat Dışı</option>
+          </select>
+          <select id="pastSolveFilter">
+            <option value="ALL">Tümü</option>
+            <option value="unsolved">Çözülmemiş</option>
+            <option value="wrong">Sadece Yanlışlarım</option>
+            <option value="correct">Sadece Doğrularım</option>
+          </select>
+        </div>
+      </article>
+
+      <div id="pastQuestionsContainer" class="questions-grid"></div>
     </section>
 
     <!-- TAB 3: HAFTALIK PLAN & YOUTUBE KÜTÜPHANESİ -->
@@ -331,6 +398,7 @@
   </main>
 
   <script src="curriculum.js"></script>
+  <script src="exams-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

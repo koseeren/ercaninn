@@ -488,3 +488,101 @@ th { color: var(--muted); font-weight: 600; }
   .topic-row { grid-template-columns: auto 1fr; }
   .stage-checks { grid-column: 1 / -1; }
 }
+
+/* Çıkmış Sorular Sınav Çözüm Modülü */
+.area-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+.area-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+}
+.area-box-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; font-weight: 700; }
+.area-box-stats { display: flex; gap: 0.65rem; font-size: 0.82rem; color: var(--muted); flex-wrap: wrap; }
+
+.topic-control-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 290px;
+  overflow-y: auto;
+  margin-top: 0.6rem;
+}
+.topic-control-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.questions-grid { display: flex; flex-direction: column; gap: 0.9rem; }
+
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.15rem;
+  box-shadow: var(--shadow);
+}
+.q-card.is-correct { border-color: rgba(34, 197, 94, 0.55); }
+.q-card.is-wrong { border-color: rgba(239, 68, 68, 0.55); }
+
+.q-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.q-badges { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+.q-text { font-size: 0.95rem; margin-bottom: 0.85rem; color: var(--text); }
+
+.q-options { display: flex; flex-direction: column; gap: 0.45rem; }
+.opt-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  text-align: left;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.58rem 0.85rem;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 0.89rem;
+  transition: all 0.15s ease;
+}
+.opt-btn:hover { background: var(--surface-3); border-color: var(--primary); }
+.opt-btn.selected { border-color: var(--primary); background: rgba(59, 130, 246, 0.18); }
+.opt-btn.correct { border-color: var(--green); background: rgba(34, 197, 94, 0.18); color: #bbf7d0; }
+.opt-btn.wrong { border-color: var(--red); background: rgba(239, 68, 68, 0.18); color: #fecaca; }
+
+.opt-letter {
+  font-weight: 800;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+}
+
+.q-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
