@@ -600,3 +600,163 @@ th { color: var(--muted); font-weight: 600; }
   border-radius: 12px;
   font-size: 0.86rem;
 }
+
+/* ==================== OPTİK FORM & SERİ ANALİZ MODÜLÜ ==================== */
+.optik-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.optik-mode-tabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.optik-subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.optik-subject-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+.optik-bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  margin: 0.65rem 0;
+  font-size: 0.84rem;
+}
+
+.optik-bulk-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+}
+
+.optik-bulk-bar input[type="number"] {
+  width: 64px;
+  padding: 0.3rem 0.45rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.optik-key-bar {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  margin-bottom: 0.65rem;
+}
+
+.optik-key-bar input {
+  flex: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+.optik-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.38rem;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.optik-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.28rem 0.45rem;
+  font-size: 0.78rem;
+}
+
+.optik-row.is-correct { border-color: rgba(34, 197, 94, 0.6); background: rgba(34, 197, 94, 0.1); }
+.optik-row.is-wrong { border-color: rgba(239, 68, 68, 0.6); background: rgba(239, 68, 68, 0.1); }
+
+.optik-qnum {
+  font-weight: 700;
+  color: var(--muted);
+  min-width: 22px;
+}
+
+.optik-bubbles {
+  display: flex;
+  gap: 0.22rem;
+}
+
+.bubble-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.12s ease;
+}
+
+.bubble-btn:hover { border-color: var(--primary); color: var(--text); }
+.bubble-btn.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+.bubble-btn.correct { background: var(--green); border-color: var(--green); color: #052e16; }
+.bubble-btn.wrong { background: var(--red); border-color: var(--red); color: #fff; }
+
+.dy-btn {
+  padding: 0.18rem 0.42rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dy-btn.active-d { background: var(--green); border-color: var(--green); color: #052e16; }
+.dy-btn.active-y { background: var(--red); border-color: var(--red); color: #fff; }
+.dy-btn.active-b { background: var(--surface-3); color: var(--text); }
+
+.saved-sessions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.session-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+}
