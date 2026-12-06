@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2028 Maarif Modeli YKS Takip Sistemi</title>
+  <title>2028 Maarif Modeli YKS • Performans & Konu Takip Kokpiti</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -11,8 +11,8 @@
     <div class="brand">
       <div class="logo">M28</div>
       <div>
-        <h1>2028 Maarif Modeli YKS Takip Sistemi</h1>
-        <p class="subtitle">11. Sınıf Sayısal • Çift Motorlu Performans Kokpiti</p>
+        <h1>2028 Maarif Modeli YKS Kokpiti</h1>
+        <p class="subtitle">9–12. Sınıf Tam Müfredat • Çift Motorlu Performans Sistemi</p>
       </div>
     </div>
     <div class="topbar-actions">
@@ -31,8 +31,8 @@
   <div id="examAlertBanner" class="alert-banner hidden"></div>
 
   <nav class="tabs" aria-label="Sistem Modülleri">
-    <button class="tab-btn active" data-tab="dashboard">Genel Bakış & Çift Motor</button>
-    <button class="tab-btn" data-tab="radar">Konu Radarı</button>
+    <button class="tab-btn active" data-tab="dashboard">Genel Bakış & Ders Yüzdeleri</button>
+    <button class="tab-btn" data-tab="radar">Konu Takip Radarı (2028)</button>
     <button class="tab-btn" data-tab="plan">Haftalık Plan & YouTube</button>
     <button class="tab-btn" data-tab="pomodoro">Pomodoro Koçu</button>
     <button class="tab-btn" data-tab="exams">Deneme & Kök Neden</button>
@@ -40,7 +40,7 @@
   </nav>
 
   <main class="container">
-    <!-- TAB 1: GENEL BAKIŞ & ÇİFT MOTOR -->
+    <!-- TAB 1: GENEL BAKIŞ & DERS BAZLI TAMAMLANMA YÜZDELERİ -->
     <section id="tab-dashboard" class="tab-panel active">
       <div class="grid-4" id="kpiCards"></div>
 
@@ -52,7 +52,7 @@
           </div>
           <div class="motor-block">
             <div class="motor-row">
-              <span>Ana Motor (11. Sınıf AYT & OBP)</span>
+              <span>Ana Motor (11. Sınıf AYT Sayısal)</span>
               <strong id="mainMotorPct">%0</strong>
             </div>
             <div class="progress-track"><div id="mainMotorBar" class="progress-fill blue"></div></div>
@@ -69,14 +69,14 @@
             <div class="routine-item">
               <label>
                 <span>Paragraf (Hedef: 20 soru)</span>
-                <input type="number" id="dailyParagraph" min="0" max="100" value="0" />
+                <input type="number" id="dailyParagraph" min="0" max="200" value="0" />
               </label>
               <button class="btn btn-sm" id="add20Para">+20</button>
             </div>
             <div class="routine-item">
               <label>
                 <span>TYT Mat / Geo (Hedef: 15 soru)</span>
-                <input type="number" id="dailyTytMath" min="0" max="100" value="0" />
+                <input type="number" id="dailyTytMath" min="0" max="200" value="0" />
               </label>
               <button class="btn btn-sm" id="add15Math">+15</button>
             </div>
@@ -95,41 +95,78 @@
           </div>
         </article>
       </div>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2>Ders Bazlı Tamamlanma Yüzdeleri</h2>
+            <p class="muted">Bir derse tıklayarak doğrudan o dersin konu listesine geçebilirsiniz.</p>
+          </div>
+          <div class="inline-form">
+            <button class="btn btn-sm active" id="dashFilterAll">Tümü</button>
+            <button class="btn btn-sm" id="dashFilterSay">Sadece Sayısal</button>
+          </div>
+        </div>
+        <div class="subject-progress-grid" id="dashboardSubjectGrid"></div>
+      </article>
     </section>
 
-    <!-- TAB 2: KONU HAKİMİYET & TRAFİK IŞIĞI RADARI -->
+    <!-- TAB 2: KONU TAKİP RADARI (9, 10, 11, 12. SINIF) -->
     <section id="tab-radar" class="tab-panel">
       <article class="card">
         <div class="card-header">
-          <h2>TYT-AYT Konu Hakimiyet & Trafik Işığı Radarı</h2>
-          <form id="addTopicForm" class="inline-form">
-            <select id="topicSubject">
-              <option value="AYT Matematik">AYT Matematik</option>
-              <option value="AYT Fizik">AYT Fizik</option>
-              <option value="AYT Kimya">AYT Kimya</option>
-              <option value="AYT Biyoloji">AYT Biyoloji</option>
-            </select>
-            <input type="text" id="topicName" placeholder="Yeni konu adı..." required />
-            <button type="submit" class="btn btn-primary">Konu Ekle</button>
-          </form>
+          <div>
+            <h2>2028 Maarif Modeli Tam Müfredat Takibi</h2>
+            <p class="muted" id="radarSummaryText">Tüm ders ve sınıflar yükleniyor...</p>
+          </div>
+          <button id="toggleAddTopicBtn" class="btn btn-secondary">+ Özel Konu Ekle</button>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Ders</th>
-                <th>Konu</th>
-                <th>1. MEB & Video</th>
-                <th>2. Kavrama</th>
-                <th>3. Beceri Temelli</th>
-                <th>4. Maarif Çıkmış</th>
-                <th>Durum</th>
-              </tr>
-            </thead>
-            <tbody id="radarTableBody"></tbody>
-          </table>
+
+        <form id="addTopicForm" class="inline-form hidden" style="margin-bottom: 1rem;">
+          <select id="topicExam"><option value="TYT">TYT</option><option value="AYT">AYT</option></select>
+          <select id="topicGrade">
+            <option>9. Sınıf</option><option>10. Sınıf</option><option selected>11. Sınıf</option><option>12. Sınıf</option>
+          </select>
+          <input type="text" id="topicSubject" placeholder="Ders (örn. AYT Fizik)" required />
+          <input type="text" id="topicUnit" placeholder="Ünite/Tema" required />
+          <input type="text" id="topicName" placeholder="Konu alt başlığı..." required />
+          <button type="submit" class="btn btn-primary">Ekle</button>
+        </form>
+
+        <div class="filter-bar">
+          <input type="search" id="filterSearch" placeholder="Konu veya alt başlık ara..." />
+          <select id="filterExam">
+            <option value="ALL">Tüm Oturumlar (TYT + AYT)</option>
+            <option value="TYT">Sadece TYT (9–10. Sınıf)</option>
+            <option value="AYT">Sadece AYT (11–12. Sınıf)</option>
+          </select>
+          <select id="filterGrade">
+            <option value="ALL">Tüm Sınıflar</option>
+            <option value="9. Sınıf">9. Sınıf</option>
+            <option value="10. Sınıf">10. Sınıf</option>
+            <option value="11. Sınıf">11. Sınıf</option>
+            <option value="12. Sınıf">12. Sınıf</option>
+          </select>
+          <select id="filterSubject">
+            <option value="ALL">Tüm Dersler</option>
+          </select>
+          <select id="filterStatus">
+            <option value="ALL">Tüm Durumlar</option>
+            <option value="red">🔴 Kırmızı (%0–40)</option>
+            <option value="yellow">🟡 Sarı (%41–70)</option>
+            <option value="green">🟢 Yeşil (%71–89)</option>
+            <option value="blue">🔵 Mavi / Tamamlandı (%90+)</option>
+          </select>
+          <label class="chip-toggle">
+            <input type="checkbox" id="filterSayisalOnly" />
+            <span>Sadece Sayısal</span>
+          </label>
         </div>
+
+        <div class="subject-progress-grid compact" id="radarSubjectGrid"></div>
       </article>
+
+      <div id="radarGroupsContainer" class="radar-groups"></div>
     </section>
 
     <!-- TAB 3: HAFTALIK PLAN & YOUTUBE KÜTÜPHANESİ -->
@@ -161,7 +198,7 @@
             <h2>Haftalık Revize YouTube Kütüphanesi</h2>
             <span class="badge">Modül 5</span>
           </div>
-          <p class="muted">Kırmızı/Sarı konularına ve kök neden eksikliklerine göre doğrudan arama bağlantıları:</p>
+          <p class="muted">11. Sınıf Sayısal Kırmızı/Sarı konularına göre otomatik YouTube arama bağlantıları:</p>
           <div id="youtubeList" class="yt-list"></div>
         </article>
       </div>
@@ -198,7 +235,7 @@
           </div>
           <div class="form-stack">
             <label>Seans Hedefi:
-              <input type="text" id="pomoGoal" placeholder="Örn: AYT Mat Polinomlar 25 beceri temelli soru" />
+              <input type="text" id="pomoGoal" placeholder="Örn: AYT Mat Trigonometri 25 beceri temelli soru" />
             </label>
             <label>Mola Sonrası Rapor:
               <input type="text" id="pomoReport" placeholder="Kaç doğru, kaç yanlış, hangi [M] kodu?" />
@@ -264,7 +301,7 @@
       </article>
     </section>
 
-    <!-- TAB 6: 3-7-21 HATA KUMBARASI, KAYNAKLAR & YAZILI TAKVİMİ -->
+    <!-- TAB 6: 3-7-21 HATA KUMBARASI & YAZILI TAKVİMİ -->
     <section id="tab-vault" class="tab-panel">
       <div class="grid-2">
         <article class="card">
@@ -293,6 +330,7 @@
     </section>
   </main>
 
+  <script src="curriculum.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
