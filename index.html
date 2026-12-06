@@ -20,6 +20,7 @@
         <button class="mode-btn active" data-mode="student">Öğrenci Modu</button>
         <button class="mode-btn" data-mode="coach">Koç Modu</button>
       </div>
+      <button id="resetAllBtn" class="btn btn-secondary" title="Tüm deneme, soru ve ilerleme geçmişini sıfırla">Geçmişi Sıfırla</button>
       <button id="exportBtn" class="btn btn-secondary" title="Verileri JSON olarak indir">Dışa Aktar</button>
       <label class="btn btn-secondary" title="JSON yedeği yükle">
         İçe Aktar
@@ -98,6 +99,8 @@
           </div>
         </article>
       </div>
+
+      <div id="studyTrackerSection"></div>
 
       <article class="card">
         <div class="card-header">
@@ -429,5 +432,6 @@
   <script src="optik.js"></script>
   <script src="data/roadmap-28w.js"></script>
   <script src="roadmap.js"></script>
+  <script src="study-tracker.js"></script>
 </body>
 </html>

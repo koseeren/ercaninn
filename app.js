@@ -1,4 +1,4 @@
-const STORAGE_KEY = "maarif_2028_yks_state_v2";
+const STORAGE_KEY = "maarif_2028_yks_state_v3";
 
 const SAYISAL_SUBJECTS = new Set([
   "Matematik ve Geometri (TYT)",
@@ -16,17 +16,10 @@ const DEFAULT_STATE = {
   daily: { paragraph: 0, tytMath: 0 },
   customTopics: [],
   progress: {}, // { [topicId]: [bool, bool, bool, bool] }
-  plan: [
-    { id: 1, day: "Pazartesi", energy: "high", task: "AYT Matematik: Trigonometri 30 Beceri Temelli Soru", done: false },
-    { id: 2, day: "Salı", energy: "mid", task: "AYT Kimya: Modern Atom Teorisi MEB Etkinlikleri", done: false },
-    { id: 3, day: "Çarşamba", energy: "low", task: "20 Paragraf + 3-7-21 Hata Kumbarası Tekrarı", done: false }
-  ],
-  exams: [
-    { id: 1, date: "2026-12-01", title: "TYT Genel Deneme #1", type: "TYT", net: 78.5, root: "M2" }
-  ],
-  vault: [
-    { id: 1, topic: "AYT Fizik - Bağıl Hareket", root: "M3", d3: true, d7: false, d21: false, graduated: false }
-  ],
+  plan: [],
+  exams: [],
+  vault: [],
+  studyLogs: [],
   schoolExams: [
     { id: 101, name: "11. Sınıf 1. Dönem Yazılı Haftası", date: "2027-01-18" },
     { id: 102, name: "11. Sınıf 2. Dönem 1. Yazılı Haftası", date: "2027-03-29" },
@@ -274,6 +267,17 @@ document.getElementById("savePomoLog").addEventListener("click", () => {
   document.getElementById("pomoGoal").value = "";
   document.getElementById("pomoReport").value = "";
   saveState();
+});
+
+// Tüm Geçmişi Sıfırla
+document.getElementById("resetAllBtn").addEventListener("click", () => {
+  if (!confirm("Tüm deneme sonuçları, hata kumbarası, çözülen sorular, optikler ve günlük çalışma geçmişi sıfırlansın mı?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = structuredClone(DEFAULT_STATE);
+  saveState();
+  if (typeof window.renderRoadmapView === "function") window.renderRoadmapView();
+  if (typeof window.renderStudyTracker === "function") window.renderStudyTracker();
+  if (typeof window.renderOptikAll === "function") window.renderOptikAll();
 });
 
 // Dışa / İçe Aktar

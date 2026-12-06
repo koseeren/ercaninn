@@ -529,6 +529,7 @@
     });
   });
 
+  window.renderOptikAll = function () { renderOptik("TYT"); renderOptik("AYT"); };
   renderOptik("TYT");
   renderOptik("AYT");
 })();
