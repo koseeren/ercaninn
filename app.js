@@ -1,4 +1,4 @@
-const STORAGE_KEY = "maarif_2028_yks_state_v3";
+const STORAGE_KEY = "maarif_2028_yks_state_v4";
 
 const SAYISAL_SUBJECTS = new Set([
   "Matematik ve Geometri (TYT)",
