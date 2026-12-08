@@ -1,37 +1,8 @@
-// 2028 Türkiye Yüzyılı Maarif Modeli YKS (9, 10, 11, 12. Sınıf) Tam Müfredat Verisi
+// 2028 Türkiye Yüzyılı Maarif Modeli TYT (9. ve 10. Sınıf) Tam Müfredat Verisi
 window.MAARIF_CURRICULUM = (() => {
   const raw = [
-    // ==================== BÖLÜM 1: TYT (9. VE 10. SINIF — MAARİF MODELİ) ====================
-    // 1. Türk Dili ve Edebiyatı / Türkçe (TYT)
-    ["TYT", "9. Sınıf", "Türk Dili ve Edebiyatı (TYT)", "9. Sınıf Türkçe & Edebiyat", [
-      "Edebiyat ve İletişim",
-      "Metin Türleri",
-      "Şiir Bilgisi",
-      "Hikaye",
-      "Gezi",
-      "Roman",
-      "Türk Edebiyatının Dönemleri",
-      "Şiir Bilgisi - Kafiye - Redif",
-      "Koşuk - Koşma - Bent ve Kavuştak",
-      "Masal",
-      "İsim - Sıfat - Tamlamalar"
-    ]],
-    ["TYT", "10. Sınıf", "Türk Dili ve Edebiyatı (TYT)", "10. Sınıf Türkçe & Edebiyat", [
-      "Gazel",
-      "Divan Edebiyatı - Nazım Biçimleri",
-      "Modern Türk Şiiri",
-      "Zamir - Edat, Bağlaç ve Ünlem",
-      "Destan - Mesnevi - Fabl",
-      "Halk Edebiyatı",
-      "Zarf - Fiil",
-      "Dede Korkut",
-      "Tanzimat",
-      "Milli Edebiyat",
-      "Fiilimsi"
-    ]],
-
-    // 2. Matematik ve Geometri (TYT)
-    ["TYT", "9. Sınıf", "Matematik ve Geometri (TYT)", "9. Sınıf Sayılar, Fonksiyonlar ve Geometri", [
+    // 1. Matematik ve Geometri (TYT) - 34 Konu
+    ["TYT", "9. Sınıf", "Matematik ve Geometri (TYT)", "9. Sınıf Matematik ve Geometri", [
       "Üslü Sayılar",
       "Köklü Sayılar",
       "Sayı Kümeleri",
@@ -50,7 +21,7 @@ window.MAARIF_CURRICULUM = (() => {
       "İstatistik",
       "Olasılık"
     ]],
-    ["TYT", "10. Sınıf", "Matematik ve Geometri (TYT)", "10. Sınıf Fonksiyonlar, Geometri, Sayma ve Olasılık", [
+    ["TYT", "10. Sınıf", "Matematik ve Geometri (TYT)", "10. Sınıf Matematik ve Geometri", [
       "Dik Üçgende Trigonometrik Oranlar ve Özdeşlikler",
       "Üçgende Yardımcı Elemanlar",
       "Üçgende Alan",
@@ -70,7 +41,35 @@ window.MAARIF_CURRICULUM = (() => {
       "Koşullu Olasılık ve Bayes Teoremi"
     ]],
 
-    // 3. Fizik (TYT)
+    // 2. Türkçe (TYT) - 22 Konu
+    ["TYT", "9. Sınıf", "Türkçe (TYT)", "9. Sınıf Türkçe", [
+      "Edebiyat ve İletişim",
+      "Metin Türleri",
+      "Şiir Bilgisi",
+      "Hikaye",
+      "Gezi",
+      "Roman",
+      "Türk Edebiyatının Dönemleri",
+      "Şiir Bilgisi - Kafiye - Redif",
+      "Koşuk - Koşma - Bent ve Kavuştak",
+      "Masal",
+      "İsim - Sıfat - Tamlamalar"
+    ]],
+    ["TYT", "10. Sınıf", "Türkçe (TYT)", "10. Sınıf Türkçe", [
+      "Gazel",
+      "Divan Edebiyatı - Nazım Biçimleri",
+      "Modern Türk Şiiri",
+      "Zamir - Edat, Bağlaç ve Ünlem",
+      "Destan - Mesnevi - Fabl",
+      "Halk Edebiyatı",
+      "Zarf - Fiil",
+      "Dede Korkut",
+      "Tanzimat",
+      "Milli Edebiyat",
+      "Fiilimsi"
+    ]],
+
+    // 3. Fizik (TYT) - 12 Konu
     ["TYT", "9. Sınıf", "Fizik (TYT)", "9. Sınıf Fizik", [
       "Fizik Bilimine Giriş",
       "Vektörler",
@@ -88,7 +87,7 @@ window.MAARIF_CURRICULUM = (() => {
       "Dalgalar"
     ]],
 
-    // 4. Kimya (TYT)
+    // 4. Kimya (TYT) - 9 Konu
     ["TYT", "9. Sınıf", "Kimya (TYT)", "9. Sınıf Kimya", [
       "Kimya Hayattır",
       "Periyodik Tablo",
@@ -103,7 +102,7 @@ window.MAARIF_CURRICULUM = (() => {
       "Sürdürülebilirlik (10. Sınıf)"
     ]],
 
-    // 5. Biyoloji (TYT)
+    // 5. Biyoloji (TYT) - 17 Konu
     ["TYT", "9. Sınıf", "Biyoloji (TYT)", "9. Sınıf Biyoloji", [
       "Biyoloji Bilimi",
       "Bilim, Bilimsel Yöntem",
@@ -126,7 +125,7 @@ window.MAARIF_CURRICULUM = (() => {
       "Ekoloji"
     ]],
 
-    // 6. Sosyal Bilimler (TYT)
+    // 6. Tarih (TYT) - 6 Konu
     ["TYT", "9. Sınıf", "Tarih (TYT)", "9. Sınıf Tarih", [
       "Tarih Bilimi",
       "Eski Çağ Medeniyetleri",
@@ -137,6 +136,8 @@ window.MAARIF_CURRICULUM = (() => {
       "Beylikten Devlete Osmanlı",
       "Cihan Devleti Osmanlı"
     ]],
+
+    // 7. Coğrafya (TYT) - 14 Konu
     ["TYT", "9. Sınıf", "Coğrafya (TYT)", "9. Sınıf Coğrafya", [
       "Coğrafya Bilimi",
       "Harita Okuryazarlığı",
@@ -155,7 +156,9 @@ window.MAARIF_CURRICULUM = (() => {
       "Afetler ve Sürdürülebilir Çevre",
       "Bölgeler, Ülkeler ve Küresel Bağlantılar (10. Sınıf)"
     ]],
-    ["TYT", "10. Sınıf", "Felsefe ve Din Kültürü (TYT)", "10. Sınıf Felsefe", [
+
+    // 8. Felsefe (TYT) - 9 Konu
+    ["TYT", "10. Sınıf", "Felsefe (TYT)", "10. Sınıf Felsefe", [
       "Felsefenin Doğası",
       "Felsefe, Mantık ve Argümantasyon",
       "Varlık Felsefesi",
@@ -165,117 +168,6 @@ window.MAARIF_CURRICULUM = (() => {
       "Siyaset Felsefesi",
       "Din Felsefesi",
       "Bilim Felsefesi"
-    ]],
-
-    // ==================== BÖLÜM 2: AYT — 11. SINIF (MAARİF MODELİ) ====================
-    // 1. AYT Matematik (11. Sınıf)
-    ["AYT", "11. Sınıf", "AYT Matematik", "1. Tema: Nicelikler ve Değişimler", [
-      "Trigonometrik Referans Fonksiyonlar",
-      "Üstel ve Logaritmik Referans Fonksiyonlar",
-      "Fonksiyonlarla Dört İşlem ve Fonksiyonların Bileşkesi"
-    ]],
-    ["AYT", "11. Sınıf", "AYT Matematik", "2. Tema: Geometrik Şekiller", [
-      "Çokgenler",
-      "Dörtgenler",
-      "Özel Dörtgenler"
-    ]],
-    ["AYT", "11. Sınıf", "AYT Matematik", "3. Tema: İstatistiksel Araştırma Süreci", [
-      "İki Nicel Değişkenin İlişkililiğini İçeren İstatistiksel Problemi Oluşturma",
-      "Verileri Toplama ve Analize Hazır Hâle Getirme",
-      "Bulgulara Ulaşma ve Bulguları Yorumlama",
-      "İstatistiksel Görsel, Özet, Sonuç, Yorum, Çıkarım veya Tahminleri Değerlendirme"
-    ]],
-
-    // 2. AYT Fizik (11. Sınıf)
-    ["AYT", "11. Sınıf", "AYT Fizik", "1. Ünite: Kuvvet ve Hareket", [
-      "Newton Hareket Yasaları",
-      "Sürtünme Kuvveti",
-      "Limit Hız",
-      "Çembersel Hareket"
-    ]],
-    ["AYT", "11. Sınıf", "AYT Fizik", "2. Ünite: Elektrik ve Manyetizma", [
-      "Elektriksel Kuvvet ve Elektriksel Alan",
-      "Manyetik Alan ve Manyetik Kuvvet",
-      "İndüksiyon Akımı",
-      "Transformatörler"
-    ]],
-    ["AYT", "11. Sınıf", "AYT Fizik", "3. Ünite: Madde ve Doğası", [
-      "Yarı İletkenlik",
-      "Süper İletkenlik"
-    ]],
-    ["AYT", "11. Sınıf", "AYT Fizik", "4. Ünite: Optik", [
-      "Işık Şiddeti, Işık Akısı ve Aydınlanma",
-      "Düzlem Aynalar",
-      "Küresel Aynalar",
-      "Kırılma",
-      "Görünür Derinlik",
-      "Fiber Optik",
-      "Prizmalar"
-    ]],
-
-    // 3. AYT Kimya (11. Sınıf)
-    ["AYT", "11. Sınıf", "AYT Kimya", "1. Tema: Etkileşim", [
-      "Kimyasal Tepkimelerde Enerji",
-      "Kimyasal Tepkimelerde Hız"
-    ]],
-    ["AYT", "11. Sınıf", "AYT Kimya", "2. Tema: Çeşitlilik", [
-      "Denge",
-      "Asit ve Baz Çözeltilerinde Denge",
-      "Çözünürlük Dengesi"
-    ]],
-    ["AYT", "11. Sınıf", "AYT Kimya", "3. Tema: Sürdürülebilirlik", [
-      "Nanoteknoloji ve Sürdürülebilirlik"
-    ]],
-
-    // 4. AYT Biyoloji (11. Sınıf)
-    ["AYT", "11. Sınıf", "AYT Biyoloji", "1. Tema: Tepki", [
-      "Bitkilerde Tepki",
-      "Bitkilerde Hormonlar ve Tepki",
-      "Tropizma (Yönelim), Nasti (Irganım, İrkime)",
-      "Hayvanlarda Tepki",
-      "Sinir Sistemi",
-      "Refleksler",
-      "Kemik, Eklem ve Kaslar",
-      "Bağışıklık"
-    ]],
-    ["AYT", "11. Sınıf", "AYT Biyoloji", "2. Tema: Homeostazi", [
-      "Homeostazi ve Canlılar İçin Önemi",
-      "Endokrin Sistemi",
-      "Dolaşım Sistemi",
-      "Solunum Sistemi",
-      "Boşaltım Sistemi",
-      "Homeostazinin Sağlanamadığı Durumlarda Oluşabilecek Sağlık Problemleri",
-      "Diabetes Mellitus (Kan Şekeri Dengesi Bozukluğu)",
-      "Diabetes İnsipidus (Osmotik Denge Bozukluğu)",
-      "Hipertansiyon (Kan Basıncı Dengesi Bozukluğu)",
-      "Obezite (Vücut Ağırlığı Dengesi Bozukluğu)"
-    ]],
-
-    // ==================== BÖLÜM 3: 12. SINIF (2028 AYT TAMAMLAYICI) ====================
-    ["AYT", "12. Sınıf", "AYT Matematik", "12. Sınıf İleri Matematik", [
-      "Diziler (gerçek sayı dizileri, aritmetik ve geometrik diziler)",
-      "Limit ve Süreklilik (sağdan/soldan limit, 0/0 belirsizliği, süreklilik)",
-      "Türev (alma kuralları, geometrik yorum, artan-azalan, ekstremum, max-min)",
-      "İntegral (belirsiz, değişken değiştirme, Riemann, belirli integral ve alan)",
-      "Analitik Geometri: Doğru ve Çemberin Analitiği"
-    ]],
-    ["AYT", "12. Sınıf", "AYT Fizik", "12. Sınıf İleri Fizik", [
-      "Basit Harmonik Hareket (konum-hız-ivme, yay ve basit sarkaç periyotları)",
-      "Dalga Mekaniği (kırınım, girişim, Doppler olayı, elektromanyetik dalgalar)",
-      "Atom Fiziğine Giriş ve Radyoaktivite (Big Bang, Standart Model, fisyon/füzyon)",
-      "Modern Fizik ve Teknolojideki Uygulamaları (görelilik, fotoelektrik, Compton, De Broglie, lazer)"
-    ]],
-    ["AYT", "12. Sınıf", "AYT Kimya", "12. Sınıf İleri Kimya", [
-      "Kimya ve Elektrik (redoks, galvanik piller, Nernst, elektroliz, Faraday, korozyon)",
-      "Karbon Kimyasına Giriş (allotroplar, Lewis, hibritleşme sp/sp²/sp³, VSEPR)",
-      "Organik Bileşikler (alkan, alken, alkin, aromatik, alkol, eter, aldehit, keton, asit, ester)",
-      "Enerji Kaynakları ve Bilimsel Gelişmeler"
-    ]],
-    ["AYT", "12. Sınıf", "AYT Biyoloji", "12. Sınıf İleri Biyoloji", [
-      "Genden Proteine (DNA/RNA, replikasyon, transkripsiyon, translasyon, biyoteknoloji)",
-      "Canlılarda Enerji Dönüşümleri (ileri düzey hücresel solunum ve fotosentez)",
-      "Bitki Biyolojisi (dokular, madde taşınması, eşeyli üreme)",
-      "Canlılar ve Çevre (yapay seçilim ve varyasyon)"
     ]]
   ];
 

@@ -12,7 +12,7 @@
       <div class="logo">M28</div>
       <div>
         <h1>2028 Maarif Modeli YKS Kokpiti</h1>
-        <p class="subtitle">9–12. Sınıf Tam Müfredat • Çift Motorlu Performans Sistemi</p>
+        <p class="subtitle">Maarif Modeli TYT Müfredatı • Tam TYT Performans & Konu Takip Sistemi</p>
       </div>
     </div>
     <div class="topbar-actions">
@@ -36,7 +36,7 @@
     <button class="tab-btn" data-tab="radar">Konu Takip Radarı (2028)</button>
     <button class="tab-btn" data-tab="past-exams">Çıkmış Sorular (TYT 961)</button>
     <button class="tab-btn" data-tab="optik-tyt">Optik • TYT (120)</button>
-    <button class="tab-btn" data-tab="optik-ayt">Optik • AYT Sayısal (80)</button>
+
     <button class="tab-btn" data-tab="plan">Haftalık Plan & 7 Aylık Program</button>
     <button class="tab-btn" data-tab="pomodoro">Pomodoro Koçu</button>
     <button class="tab-btn" data-tab="exams">Deneme & Kök Neden</button>
@@ -51,12 +51,12 @@
       <div class="grid-2">
         <article class="card">
           <div class="card-header">
-            <h2>Çift Motorlu 11. Sınıf Dengesi</h2>
-            <span class="badge">%70 AYT + %30 TYT</span>
+            <h2>TYT Konu & Rutin Dengesi</h2>
+            <span class="badge">%70 TYT Konu + %30 Rutin</span>
           </div>
           <div class="motor-block">
             <div class="motor-row">
-              <span>Ana Motor (11. Sınıf AYT Sayısal)</span>
+              <span>Ana Motor (TYT Sayısal: Mat, Fiz, Kim, Biy)</span>
               <strong id="mainMotorPct">%0</strong>
             </div>
             <div class="progress-track"><div id="mainMotorBar" class="progress-fill blue"></div></div>
@@ -129,11 +129,11 @@
         </div>
 
         <form id="addTopicForm" class="inline-form hidden" style="margin-bottom: 1rem;">
-          <select id="topicExam"><option value="TYT">TYT</option><option value="AYT">AYT</option></select>
+          <select id="topicExam"><option value="TYT">TYT</option></select>
           <select id="topicGrade">
-            <option>9. Sınıf</option><option>10. Sınıf</option><option selected>11. Sınıf</option><option>12. Sınıf</option>
+            <option>9. Sınıf</option><option selected>10. Sınıf</option>
           </select>
-          <input type="text" id="topicSubject" placeholder="Ders (örn. AYT Fizik)" required />
+          <input type="text" id="topicSubject" placeholder="Ders (örn. Fizik (TYT))" required />
           <input type="text" id="topicUnit" placeholder="Ünite/Tema" required />
           <input type="text" id="topicName" placeholder="Konu alt başlığı..." required />
           <button type="submit" class="btn btn-primary">Ekle</button>
@@ -142,16 +142,13 @@
         <div class="filter-bar">
           <input type="search" id="filterSearch" placeholder="Konu veya alt başlık ara..." />
           <select id="filterExam">
-            <option value="ALL">Tüm Oturumlar (TYT + AYT)</option>
-            <option value="TYT">Sadece TYT (9–10. Sınıf)</option>
-            <option value="AYT">Sadece AYT (11–12. Sınıf)</option>
+            <option value="ALL">Tüm TYT (9–10. Sınıf)</option>
+            <option value="TYT">TYT</option>
           </select>
           <select id="filterGrade">
-            <option value="ALL">Tüm Sınıflar</option>
+            <option value="ALL">Tüm Sınıflar (9–10. Sınıf)</option>
             <option value="9. Sınıf">9. Sınıf</option>
             <option value="10. Sınıf">10. Sınıf</option>
-            <option value="11. Sınıf">11. Sınıf</option>
-            <option value="12. Sınıf">12. Sınıf</option>
           </select>
           <select id="filterSubject">
             <option value="ALL">Tüm Dersler</option>
@@ -261,8 +258,7 @@
     <!-- TAB 2.6: OPTİK FORM • TYT (120 SORU) -->
     <section id="tab-optik-tyt" class="tab-panel"></section>
 
-    <!-- TAB 2.7: OPTİK FORM • AYT SAYISAL (80 SORU) -->
-    <section id="tab-optik-ayt" class="tab-panel"></section>
+
 
     <!-- TAB 3: HAFTALIK PLAN & 7 AYLIK PROGRAM -->
     <section id="tab-plan" class="tab-panel">
@@ -287,7 +283,7 @@
               <option value="mid">🔋 Orta Odak</option>
               <option value="low">🪫 Düşük Odak</option>
             </select>
-            <input type="text" id="planTask" placeholder="Görev (örn. AYT Fizik - Vektörler 30 soru)" required />
+            <input type="text" id="planTask" placeholder="Görev (örn. TYT Matematik - Üslü Sayılar 30 soru)" required />
             <button type="submit" class="btn btn-primary">Ekle</button>
           </form>
           <div id="weeklyPlanList" class="plan-list"></div>
@@ -327,7 +323,7 @@
           </div>
           <div class="form-stack">
             <label>Seans Hedefi:
-              <input type="text" id="pomoGoal" placeholder="Örn: AYT Mat Trigonometri 25 beceri temelli soru" />
+              <input type="text" id="pomoGoal" placeholder="Örn: TYT Mat Üslü Sayılar 25 beceri temelli soru" />
             </label>
             <label>Mola Sonrası Rapor:
               <input type="text" id="pomoReport" placeholder="Kaç doğru, kaç yanlış, hangi [M] kodu?" />
@@ -350,7 +346,7 @@
               <label>Tür
                 <select id="examType">
                   <option value="TYT">TYT Genel</option>
-                  <option value="AYT">AYT Sayısal</option>
+                  <option value="TYT Branş">TYT Branş</option>
                 </select>
               </label>
             </div>
@@ -399,7 +395,7 @@
         <article class="card">
           <h2>3–7–21 Hata Kumbarası</h2>
           <form id="addVaultForm" class="inline-form">
-            <input type="text" id="vaultTopic" placeholder="Ders - Konu (örn. AYT Fizik - Atışlar)" required />
+            <input type="text" id="vaultTopic" placeholder="Ders - Konu (örn. TYT Fizik - Serbest Düşme)" required />
             <select id="vaultRoot">
               <option value="M1">[M1]</option><option value="M2">[M2]</option>
               <option value="M3">[M3]</option><option value="M4">[M4]</option>

@@ -1,4 +1,4 @@
-// ==================== GÜNLÜK SORU ÇÖZÜM & ÇALIŞMA SÜRESİ TAKİP MODÜLÜ ====================
+// ==================== GÜNLÜK SORU ÇÖZÜM & ÇALIŞMA SÜRESİ TAKİP MODÜLÜ (TYT) ====================
 (function () {
   const TRACKER_SUBJECTS = [
     { name: "TYT Türkçe", area: "Sözel" },
@@ -6,11 +6,9 @@
     { name: "TYT Fizik", area: "Sayısal" },
     { name: "TYT Kimya", area: "Sayısal" },
     { name: "TYT Biyoloji", area: "Sayısal" },
-    { name: "TYT Sosyal", area: "Sözel" },
-    { name: "AYT Matematik", area: "Sayısal" },
-    { name: "AYT Fizik", area: "Sayısal" },
-    { name: "AYT Kimya", area: "Sayısal" },
-    { name: "AYT Biyoloji", area: "Sayısal" }
+    { name: "TYT Tarih", area: "Sözel" },
+    { name: "TYT Coğrafya", area: "Sözel" },
+    { name: "TYT Felsefe", area: "Sözel" }
   ];
 
   let logFilterSubject = "ALL";
@@ -44,7 +42,6 @@
     const weekQ = sumQ(weekLogs), weekM = sumM(weekLogs);
     const totalQ = sumQ(logs), totalM = sumM(logs);
 
-    // Ders bazlı toplamlar
     const bySubj = new Map();
     for (const s of TRACKER_SUBJECTS) {
       bySubj.set(s.name, { name: s.name, area: s.area, questions: 0, minutes: 0 });
@@ -67,8 +64,8 @@
       <article class="card">
         <div class="card-header">
           <div>
-            <h2>Günlük Soru & Çalışma Süresi Takibi</h2>
-            <p class="muted">Her ders adına günlük çözdüğün soru sayısını ve çalışma süreni (dk) kaydet.</p>
+            <h2>Günlük TYT Soru & Çalışma Süresi Takibi</h2>
+            <p class="muted">Her TYT dersi adına günlük çözdüğün soru sayısını ve çalışma süreni (dk) kaydet.</p>
           </div>
           <div class="inline-form">
             <span class="badge badge-tyt">Bugün: ${todayQ} Soru • ${formatDuration(todayM)}</span>
@@ -177,7 +174,6 @@
 
       state.studyLogs.unshift({ id: Date.now(), date, subject, questions, minutes, note });
 
-      // Günlük TYT rutin sayaçlarını da otomatik besle
       if (date === todayStr) {
         if (subject === "TYT Türkçe") state.daily.paragraph = (Number(state.daily.paragraph) || 0) + questions;
         if (subject === "TYT Matematik & Geometri") state.daily.tytMath = (Number(state.daily.tytMath) || 0) + questions;

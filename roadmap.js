@@ -120,8 +120,8 @@
                           <span class="badge">${d.day}</span>
                         </label>
                         <div class="roadmap-topics">
-                          <div><strong>Ana Motor:</strong> ${d.ayt}</div>
-                          <div class="muted"><strong>TYT Motoru:</strong> ${d.tyt}</div>
+                          <div><strong>TYT Ana Çalışma:</strong> ${d.ayt}</div>
+                          <div class="muted"><strong>TYT Rutin & Sözel:</strong> ${d.tyt}</div>
                         </div>
                         <span class="status-pill ${checked ? "status-green" : "status-blue"}">${d.quota}</span>
                       </div>

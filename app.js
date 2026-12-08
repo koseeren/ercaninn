@@ -1,14 +1,10 @@
-const STORAGE_KEY = "maarif_2028_yks_state_v4";
+const STORAGE_KEY = "maarif_2028_yks_state_v5";
 
 const SAYISAL_SUBJECTS = new Set([
   "Matematik ve Geometri (TYT)",
   "Fizik (TYT)",
   "Kimya (TYT)",
-  "Biyoloji (TYT)",
-  "AYT Matematik",
-  "AYT Fizik",
-  "AYT Kimya",
-  "AYT Biyoloji"
+  "Biyoloji (TYT)"
 ]);
 
 const DEFAULT_STATE = {
@@ -452,10 +448,10 @@ function renderAll() {
   paraInput.value = state.daily.paragraph;
   mathInput.value = state.daily.tytMath;
 
-  // 11. Sınıf AYT Sayısal (Ana Motor)
-  const ayt11Say = allTopics.filter(t => t.exam === "AYT" && t.grade === "11. Sınıf" && SAYISAL_SUBJECTS.has(t.subject));
-  const totalSteps = ayt11Say.length * 4 || 1;
-  const doneSteps = ayt11Say.reduce((acc, t) => acc + getSteps(t.id).filter(Boolean).length, 0);
+  // TYT Sayısal (Ana Motor: Mat, Fiz, Kim, Biy)
+  const tytSay = allTopics.filter(t => t.exam === "TYT" && SAYISAL_SUBJECTS.has(t.subject));
+  const totalSteps = tytSay.length * 4 || 1;
+  const doneSteps = tytSay.reduce((acc, t) => acc + getSteps(t.id).filter(Boolean).length, 0);
   const mainPct = Math.round((doneSteps / totalSteps) * 100);
   const auxPct = Math.min(100, Math.round(((Math.min(state.daily.paragraph, 20) / 20) * 50) + ((Math.min(state.daily.tytMath, 15) / 15) * 50)));
 
@@ -595,9 +591,9 @@ function renderAll() {
     <li>📅 <strong>Yaklaşan Yazılılar:</strong> ${state.schoolExams.length} kayıtlı sınav</li>
   `;
 
-  const firstRed11 = ayt11Say.find(t => getTopicStatus(getSteps(t.id)).pct <= 40);
-  document.getElementById("nextMoveText").textContent = firstRed11
-    ? `${firstRed11.subject} – ${firstRed11.name} konusunu Kırmızıdan çıkarmak için 1 Pomodoro (50/10) başlat.`
+  const firstRedTyt = tytSay.find(t => getTopicStatus(getSteps(t.id)).pct <= 40);
+  document.getElementById("nextMoveText").textContent = firstRedTyt
+    ? `${firstRedTyt.subject} – ${firstRedTyt.name} konusunu Kırmızıdan çıkarmak için 1 Pomodoro (50/10) başlat.`
     : "Günlük 20 Paragraf + 15 TYT Matematik rutinini tamamla.";
 
   renderPastExams();
